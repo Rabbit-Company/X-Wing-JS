@@ -1,0 +1,58 @@
+{
+	"name": "@rabbit-company/x-wing",
+	"version": "1.0.0",
+	"main": "./module/xwing.js",
+	"types": "./module/xwing.d.ts",
+	"exports": {
+		".": {
+			"types": "./module/xwing.d.ts",
+			"default": "./module/xwing.js"
+		}
+	},
+	"description": "X-Wing hybrid post-quantum key encapsulation (X25519 + ML-KEM-768) for JavaScript, compiled to WebAssembly from RustCrypto",
+	"type": "module",
+	"sideEffects": false,
+	"homepage": "https://github.com/Rabbit-Company/X-Wing-JS",
+	"funding": "https://rabbit-company.com/donation",
+	"author": "Rabbit Company <info@rabbit-company.com>",
+	"license": "MIT",
+	"private": false,
+	"scripts": {
+		"build-rust": "cargo test && wasm-pack build --target web --out-name xwing_wasm --scope rabbit-company && bun embed-wasm.ts",
+		"build": "bun run build.ts",
+		"test": "bun test",
+		"typecheck": "tsc --noEmit"
+	},
+	"files": [
+		"module/xwing.js",
+		"module/xwing.d.ts"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Rabbit-Company/X-Wing-JS.git"
+	},
+	"contributors": [
+		"Rabbit Company <info@rabbit-company.com> (https://github.com/Rabbit-Company)"
+	],
+	"bugs": {
+		"url": "https://github.com/Rabbit-Company/X-Wing-JS/issues",
+		"email": "info@rabbit-company.com"
+	},
+	"keywords": [
+		"x-wing",
+		"ml-kem",
+		"kyber",
+		"x25519",
+		"post-quantum",
+		"kem",
+		"hybrid",
+		"wasm",
+		"security"
+	],
+	"devDependencies": {
+		"@rabbit-company/logger": "^5.6.1",
+		"@types/bun": "^1.4.5",
+		"bun-plugin-dts": "^0.4.0",
+		"wasm-pack": "^0.15.1"
+	}
+}

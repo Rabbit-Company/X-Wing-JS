@@ -1,0 +1,8 @@
+{
+	"name": "@rabbit-company/x-wing",
+	"version": "1.0.0",
+	"exports": "./src/xwing.ts",
+	"publish": {
+		"include": ["LICENSE", "README.md", "src/xwing.ts", "src/xwing_wasm.js", "src/xwing_wasm.d.ts", "src/xwing_wasm_base64.ts"]
+	}
+}
